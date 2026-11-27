@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --midnight-burgundy: #32141F;
+    --deep-wine: #512536;
+    --antique-gold: #C6A46A;
+    --antique-gold-glow: rgba(198, 164, 106, 0.4);
+    --warm-ivory: #F4EFE6;
+    --paper-beige: #E7DDCC;
+    --charcoal: #171416;
+    --dusty-rose: #B98B91;
+  }
+
+  body {
+    background-color: var(--charcoal);
+    color: var(--warm-ivory);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Custom luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #171416;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #512536;
+    border-radius: 4px;
+    border: 1px solid #C6A46A;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C6A46A;
+  }
+}
+
+.font-serif-luxury {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-handwriting {
+  font-family: 'Marck Script', cursive;
+}
+
+.bg-burgundy-radial {
+  background: radial-gradient(circle at 50% 30%, #512536 0%, #32141F 55%, #171416 100%);
+}
+
+.bg-card-gradient {
+  background: linear-gradient(135deg, rgba(81, 37, 54, 0.4) 0%, rgba(23, 20, 22, 0.8) 100%);
+  border: 1px solid rgba(198, 164, 106, 0.2);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F4EFE6 0%, #C6A46A 50%, #B98B91 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(198, 164, 106, 0.25);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 45px rgba(198, 164, 106, 0.35);
+}
+
+.paper-texture {
+  background-color: #E7DDCC;
+  color: #171416;
+  background-image: radial-gradient(#d3c6b2 0.75px, transparent 0.75px), radial-gradient(#d3c6b2 0.75px, #E7DDCC 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* 3D Book styling */
+.book-3d-wrapper {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.book-card {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.book-card:hover {
+  transform: rotateY(-18deg) rotateX(8deg) translateY(-10px) scale(1.03);
+  box-shadow: -15px 25px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(198, 164, 106, 0.2);
+}
+
+/* Floating animation */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: gentleFloat 8.5s ease-in-out infinite 2s;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
